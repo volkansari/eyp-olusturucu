@@ -76,3 +76,10 @@ Komut satırı:
     src/token.rs   PKCS#11 (token) erişimi
     src/paket.rs   paket oluşturma ve denetim
     src/main.rs    arayüz        src/bin/eyp-cli.rs   komut satırı
+
+git init
+git branch -M main
+git add .
+git commit -m "e-Yazisma Paketi olusturucu (Rust, GUI, PKCS#11)"
+git remote add origin https://github.com/volkansari/eyp-olusturucu.git
+git push -u origin main
