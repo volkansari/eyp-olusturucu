@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=e-Yazışma Paketi Oluşturucu
+Name[en]=e-Yazisma Package Builder
+Comment=e-Yazışma Paketi (.eyp) oluşturur ve token ile imzalar
+Exec=eyp %f
+Terminal=false
+Categories=Office;Utility;
+MimeType=application/json;

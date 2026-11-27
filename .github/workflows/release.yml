@@ -1,0 +1,83 @@
+# Bir sürüm etiketi (v1.2.3) gönderildiğinde Windows, Debian/Ubuntu ve macOS
+# paketlerini derler ve GitHub Release'e ekler.
+#
+#   git tag v1.0.0 && git push origin v1.0.0
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch: # Actions sekmesinden elle deneme (yayın oluşturmaz)
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: x86_64-pc-windows-msvc, ad: eyp-windows-x64 }
+          - { target: i686-pc-windows-msvc, ad: eyp-windows-x86 }
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add ${{ matrix.target }}
+      - run: cargo build --release --locked --target ${{ matrix.target }}
+      - name: Zip
+        shell: pwsh
+        run: |
+          $d = "target/${{ matrix.target }}/release"
+          Compress-Archive -Path "$d/eyp.exe", "$d/eyp-cli.exe", "README.md", "ornek_belge.json" -DestinationPath "${{ matrix.ad }}.zip"
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ matrix.ad }}", path: "${{ matrix.ad }}.zip" }
+
+  debian:
+    # Eski bir Ubuntu'da derlenir ki paket Ubuntu 22.04+ ve Debian 12+ üzerinde çalışsın.
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo install cargo-deb --locked
+      - run: cargo deb --locked
+      - uses: actions/upload-artifact@v4
+        with: { name: eyp-deb, path: target/debian/*.deb }
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add x86_64-apple-darwin aarch64-apple-darwin
+      - run: cargo build --release --locked --target x86_64-apple-darwin
+      - run: cargo build --release --locked --target aarch64-apple-darwin
+      - name: Uygulama paketi (.app) ve disk görüntüsü (.dmg)
+        run: |
+          set -euo pipefail
+          SURUM=$(cargo metadata --no-deps --format-version 1 | python3 -c "import json,sys; print(json.load(sys.stdin)['packages'][0]['version'])")
+          APP="dmg/EYP.app/Contents"
+          mkdir -p "$APP/MacOS" "$APP/Resources"
+          # Intel ve Apple Silicon için tek (universal) dosya
+          for b in eyp eyp-cli; do
+            lipo -create -output "$APP/MacOS/$b" \
+              "target/x86_64-apple-darwin/release/$b" "target/aarch64-apple-darwin/release/$b"
+          done
+          sed "s/SURUM/$SURUM/g" packaging/Info.plist > "$APP/Info.plist"
+          cp README.md ornek_belge.json dmg/
+          ln -s /Applications dmg/Applications
+          # Geliştirici sertifikası olmadığı için yalnız yerel (ad-hoc) imza
+          codesign --force --deep --sign - dmg/EYP.app
+          hdiutil create -volname "EYP $SURUM" -srcfolder dmg -ov -format UDZO "eyp-macos-universal.dmg"
+      - uses: actions/upload-artifact@v4
+        with: { name: eyp-macos, path: eyp-macos-universal.dmg }
+
+  yayinla:
+    needs: [windows, debian, macos]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: paketler, merge-multiple: true }
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: paketler/*
+          generate_release_notes: true

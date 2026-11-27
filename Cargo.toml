@@ -22,3 +22,26 @@ serde_json = "1"
 [profile.release]
 opt-level = 2
 strip = true
+
+# ---- Debian / Ubuntu paketi (cargo-deb) ----
+[package.metadata.deb]
+name = "eyp"
+maintainer = "volkansari <volkansari@users.noreply.github.com>"
+copyright = "2026, volkansari"
+section = "utils"
+priority = "optional"
+extended-description = """\
+e-Yazışma Teknik Rehberi 2.1'e göre e-Yazışma Paketi (.eyp) üretir.
+Üst yazı ve ekler arayüzden seçilir, paket USB token / akıllı kart
+(PKCS#11) ile imzalanır."""
+# $auto: derlenmiş dosyanın bağlandığı kütüphaneler. Diğerleri çalışma anında
+# yüklenir (pencere sistemi, OpenGL, dosya seçme penceresi, akıllı kart servisi).
+depends = "$auto, libxkbcommon0, libxkbcommon-x11-0, libgl1, libegl1, libx11-6, libxcursor1, libxi6, libxrandr2"
+recommends = "pcscd, xdg-desktop-portal, xdg-desktop-portal-gtk | xdg-desktop-portal-kde"
+assets = [
+    ["target/release/eyp", "usr/bin/eyp", "755"],
+    ["target/release/eyp-cli", "usr/bin/eyp-cli", "755"],
+    ["packaging/eyp.desktop", "usr/share/applications/eyp.desktop", "644"],
+    ["README.md", "usr/share/doc/eyp/README.md", "644"],
+    ["ornek_belge.json", "usr/share/doc/eyp/ornek_belge.json", "644"],
+]
