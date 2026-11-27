@@ -26,7 +26,7 @@ strip = true
 # ---- Debian / Ubuntu paketi (cargo-deb) ----
 [package.metadata.deb]
 name = "eyp"
-maintainer = "volkansari <volkansari@users.noreply.github.com>"
+maintainer = "volkansari <volkansari40@gmail.com>"
 copyright = "2026, volkansari"
 section = "utils"
 priority = "optional"
