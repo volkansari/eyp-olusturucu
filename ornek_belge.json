@@ -1,0 +1,22 @@
+{
+  "konu": "Personel Listesi Hk.",
+  "ustYazi": "ustyazi.pdf",
+  "olusturan": {"tur": "Kurum", "kurum": {"kkk": "12345678", "birimKkk": "87654321", "adi": "Örnek Genel Müdürlüğü", "iletisim": {"il": "Ankara", "kepAdresi": "ornek@hs01.kep.tr"}}},
+  "dagitimlar": [
+    {"taraf": {"tur": "Kurum", "kurum": {"kkk": "23456789", "adi": "Muhatap Başkanlığı"}}},
+    {"taraf": {"tur": "Gercek", "gercek": {"ilkAdi": "Ali", "soyadi": "Demir", "tckn": "12345678901"}}, "ivedilik": "GNL", "miat": "P7D", "dagitimTuru": "BLG",
+     "konulmamisEkler": ["1EFEA027-C8A9-40EA-B3BB-DA619371A592"]},
+    {"taraf": {"tur": "Tuzel", "tuzel": {"id": "0123456789012345", "adi": "Örnek A.Ş."}}}
+  ],
+  "ekler": [
+    {"id": "1efea027-c8a9-40ea-b3bb-da619371a592", "tur": "DED", "dosya": "ek1.pdf", "ad": "Personel Listesi"},
+    {"tur": "DED", "dosya": "tablo.xlsx", "ad": "Çalışma Tablosu", "imzali": false},
+    {"tur": "FZK", "ad": "Tanıtım Kitabı"},
+    {"tur": "HRF", "ad": "Video", "referans": "https://ornek.gov.tr/a.mp4", "dosya": "ek1.pdf"}
+  ],
+  "ilgiler": [{"etiket": "a", "belgeNo": "E-1-2-3", "tarih": "02.10.2026", "ad": "İlgi yazı"}],
+  "anaSdp": {"kod": "900", "ad": "Personel İşleri"},
+  "belgeNo": "E-12345678-900-4752",
+  "tarih": "27.11.2026 14:30",
+  "imzalar": [{"imzalayan": {"ilkAdi": "Ayşe", "soyadi": "Yılmaz", "gorev": "Genel Müdür"}, "makam": "Genel Müdürlük", "amac": "Onay"}]
+}

@@ -1,0 +1,24 @@
+[package]
+name = "eyp"
+version = "1.0.0"
+edition = "2021"
+description = "e-Yazışma Paketi (EYP) oluşturucu - Teknik Rehber 2.1"
+default-run = "eyp"
+
+[dependencies]
+eframe = { version = "0.31", default-features = false, features = ["glow", "default_fonts", "x11", "wayland"] }
+rfd = "0.15"
+cryptoki = "0.10"
+cryptoki-sys = "0.4"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+roxmltree = "0.20"
+sha2 = "0.10"
+base64 = "0.22"
+uuid = { version = "1", features = ["v4"] }
+chrono = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 2
+strip = true
